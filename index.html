@@ -1,1 +1,103 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WBP MARKET - Marketplace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f6fa;color:#172033}
+header{background:#102b50;color:white;padding:18px 5%}
+.logo{font-size:27px;font-weight:bold;color:#fff}
+.logo span{color:#38c6a4}
+nav{display:flex;gap:20px;flex-wrap:wrap;margin-top:15px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(120deg,#102b50,#176b83);color:white;padding:45px 7%;text-align:center}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero p{line-height:1.6}
+.search{display:flex;max-width:550px;margin:22px auto 0}
+.search input{flex:1;min-width:0;padding:15px;border:0;border-radius:8px 0 0 8px;font-size:15px}
+.search button{background:#38c6a4;border:0;padding:0 18px;border-radius:0 8px 8px 0;font-weight:bold}
+.container{padding:25px 5%}
+h2{font-size:22px}
+.categories{display:flex;gap:12px;overflow:auto;padding:10px 0}
+.category{background:white;padding:16px;border-radius:12px;min-width:115px;text-align:center;box-shadow:0 2px 8px #ddd}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.product{background:white;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px #ddd}
+.product img{width:100%;height:145px;object-fit:cover;background:#e9edf2}
+.product-info{padding:12px}
+.price{font-weight:bold;color:#087c69;font-size:18px}
+.product button{background:#102b50;color:white;border:0;padding:11px;width:100%;border-radius:7px;margin-top:8px}
+.seller{background:#e3f5f1;padding:25px;border-radius:14px;margin-top:25px;text-align:center}
+.seller button{background:#087c69;color:white;padding:13px 20px;border:0;border-radius:8px}
+footer{background:#102b50;color:white;text-align:center;padding:25px;margin-top:30px}
+@media(min-width:700px){.products{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">WBP <span>MARKET</span></div>
+<nav>
+<a href="#">Accueil</a>
+<a href="#categories">Catégories</a>
+<a href="#produits">Produits</a>
+<a href="#vendeur">Devenir vendeur</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Bienvenue sur WBP MARKET</h1>
+<p>La marketplace qui rapproche vendeurs et acheteurs.</p>
+<p>Achetez et vendez facilement partout en Côte d'Ivoire.</p>
+<div class="search">
+<input id="search" placeholder="Rechercher un produit...">
+<button onclick="chercher()">Rechercher</button>
+</div>
+</section>
+
+<main class="container">
+<section id="categories">
+<h2>Nos catégories</h2>
+<div class="categories">
+<div class="category">👗 Mode</div>
+<div class="category">📱 Téléphones</div>
+<div class="category">🏠 Maison</div>
+<div class="category">💄 Beauté</div>
+<div class="category">👟 Chaussures</div>
+<div class="category">🛒 Autres</div>
+</div>
+</section>
+
+<section id="produits">
+<h2>Produits disponibles</h2>
+<div class="products" id="catalogue">
+<div class="product"><img src="https://placehold.co/400x300?text=Produit" alt="Produit"><div class="product-info"><b>Exemple de produit</b><p>Disponible chez nos vendeurs.</p><div class="price">Prix à confirmer</div><button onclick="alert('Les commandes seront bientôt disponibles.')">Voir le produit</button></div></div>
+<div class="product"><img src="https://placehold.co/400x300?text=Mode" alt="Mode"><div class="product-info"><b>Article de mode</b><p>Découvrez nos articles.</p><div class="price">Prix à confirmer</div><button onclick="alert('Les commandes seront bientôt disponibles.')">Voir le produit</button></div></div>
+</div>
+</section>
+
+<section class="seller" id="vendeur">
+<h2>Vous êtes vendeur ?</h2>
+<p>Rejoignez WBP MARKET et présentez vos produits à de nouveaux clients.</p>
+<button onclick="alert('Inscription vendeur bientôt disponible.')">Devenir vendeur</button>
+</section>
+</main>
+
+<footer id="contact">
+<h3>WBP MARKET</h3>
+<p>Votre marché en ligne en Côte d'Ivoire.</p>
+<p>© 2026 WBP MARKET - Tous droits réservés.</p>
+</footer>
+
+<script>
+function chercher(){
+const terme=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.innerText.toLowerCase().includes(terme)?'':'none';
+});
+}
+</script>
+</body>
+</html>
